@@ -121,6 +121,7 @@ header{
         flex-wrap: nowrap;
         padding: 20px var(--side-padding);
         height: var(--header-height);
+        position: relative;
 
         .logo{
             height: 25px;
@@ -157,6 +158,32 @@ header{
                 text-decoration: underline;
                 text-underline-offset: 0.4em;
             }
+        }
+
+        .burger{
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            gap: 6px;
+            width: 28px;
+            height: 28px;
+            padding: 0;
+            background: none;
+            border: none;
+            cursor: pointer;
+
+            span{
+                display: block;
+                width: 100%;
+                height: 1.5px;
+                background: var(--washi);
+                transition: transform 0.3s ease, opacity 0.3s ease;
+            }
+        }
+
+        .burger:focus-visible{
+            outline: 1px solid var(--gold);
+            outline-offset: 4px;
         }
     }
 }
@@ -1874,11 +1901,58 @@ footer{
         --side-padding: 1.25rem;
     }
 
-    header .nav .pages{
-        gap: 0.9rem;
+    header .nav{
 
-        > a{
-            display: none;
+        .burger{
+            display: flex;
+        }
+
+        .pages{
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1.25rem;
+            padding: 2rem var(--side-padding) 2.5rem;
+            background: var(--sumi);
+            border-bottom: 1px solid var(--line);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-0.5rem);
+            transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+
+            > a{
+                font-family: var(--font-title);
+                font-size: 1.6rem;
+            }
+
+            .nav-button{
+                margin-top: 0.75rem;
+                font-size: 0.85rem;
+            }
+        }
+
+        &.open .pages{
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        &.open .burger span{
+
+            &:nth-child(1){
+                transform: translateY(7.5px) rotate(45deg);
+            }
+
+            &:nth-child(2){
+                opacity: 0;
+            }
+
+            &:nth-child(3){
+                transform: translateY(-7.5px) rotate(-45deg);
+            }
         }
     }
 
