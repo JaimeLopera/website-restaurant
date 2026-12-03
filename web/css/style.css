@@ -110,9 +110,6 @@ header{
     top: 0;
     z-index: 999;
 
-    /* Without JS: the animation follows the page scroll instead of time.
-    At the top the header is transparent, and in the first 200px of
-    scroll it gets the dark background. */
     animation: nav-bg linear both;
     animation-timeline: scroll(root);
     animation-range: 0px 200px;
@@ -462,12 +459,10 @@ header{
                 flex: 1;
                 position: relative;
 
-                /* The middle card goes lower, like in the mockup */
                 &:nth-child(2){
                     margin-top: 5rem;
                 }
 
-                /* The kanji sits on top of the image, half outside */
                 span{
                     position: absolute;
                     top: -0.45em;
@@ -548,8 +543,6 @@ header{
                 flex-direction: column;
                 color: var(--sumi);
                 padding: clamp(2.5rem, 1.786rem + 1.905vw, 3.5rem);
-                /* Washi colour plus a very soft grain (an SVG noise filter),
-                so it looks like a sheet of paper and not a flat box */
                 background-color: var(--washi);
                 background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .33 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
@@ -571,7 +564,6 @@ header{
                         color: var(--stone);
                     }
 
-                    /* Red stamp, like the hanko seals used on Japanese paper */
                     .menu-card-seal{
                         flex: none;
                         writing-mode: vertical-rl;
@@ -596,7 +588,6 @@ header{
                 }
 
                 .menu-card-prices{
-                    /* Pushes the prices to the bottom so both cards line up */
                     margin-top: auto;
 
                     p{
@@ -636,7 +627,6 @@ header{
                 color: var(--washi);
                 transition: color 0.3s ease;
 
-                /* Little line after the text */
                 &::after{
                     content: "";
                     width: 2rem;
@@ -712,7 +702,6 @@ header{
 .team-hero{
     display: flex;
     min-height: 100vh;
-    /* Same trick as the home hero: it goes up behind the header */
     margin-top: calc(-1 * var(--header-height));
 
     .team-hero-img{
@@ -722,7 +711,6 @@ header{
             width: 100%;
             height: 100%;
             object-fit: cover;
-            /* Keeps the chef's face in view when the image gets cropped */
             object-position: center 20%;
         }
     }
@@ -759,7 +747,6 @@ header{
             color: var(--light-text);
             margin-top: 1rem;
 
-            /* Short golden line under the subtitle */
             &::after{
                 content: "";
                 display: block;
@@ -833,7 +820,6 @@ header{
             background-size: cover;
             background-position: center 30%;
             background-repeat: no-repeat;
-            /* Fades the photo into the dark background at the bottom */
             background-image: linear-gradient(to bottom,
                 rgb(28 27 25 / 0)  40%,
                 rgb(28 27 25 / 1) 100%),
@@ -1139,7 +1125,6 @@ header{
                     gap: 1.4rem;
                     padding-top: 2.5rem;
 
-                    /* The Japanese name of the course, small, above the dish */
                     .course-type{
                         font-size: clamp(0.7rem, 0.629rem + 0.19vw, 0.8rem);
                         letter-spacing: 1px;
@@ -1156,7 +1141,6 @@ header{
                 .tasting-price{
                     padding-top: 2rem;
 
-                    /* Short golden line above the price */
                     &::before{
                         content: "";
                         display: block;
@@ -1386,7 +1370,6 @@ header{
     max-width: 50rem;
     padding: clamp(2rem, 1.286rem + 1.905vw, 3rem);
     color: var(--sumi);
-    /* Same paper as the winter menu cards: washi plus a soft grain */
     background-color: var(--washi);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .33 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
@@ -1403,7 +1386,6 @@ header{
             line-height: 1.2;
         }
 
-        /* Red stamp, like the ones on the menu cards */
         .booking-form-seal{
             writing-mode: vertical-rl;
             font-family: var(--font-japanese);
@@ -1476,7 +1458,6 @@ header{
         }
     }
 
-    /* Radio buttons and checkboxes with their text */
     .form-check{
         display: flex;
         align-items: center;
@@ -1594,9 +1575,7 @@ header{
                 height: 100%;
                 min-height: 420px;
                 border: none;
-                /* Colour shown while the map loads */
                 background: rgb(79 75 69 / .1);
-                /* Softens the map colours so they fit the page */
                 filter: grayscale(.6) sepia(.15);
             }
         }
