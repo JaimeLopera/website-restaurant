@@ -13,3 +13,5 @@
   - `img/restaurant/`, `img/team/`, `img/dishes/`
 
 La web va **solo en inglés**.
+
+Web publicada: https://jaimelopera.github.io/website-restaurant/
